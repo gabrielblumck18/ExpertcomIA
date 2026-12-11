@@ -1,0 +1,1989 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The LeanShift Method</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Reference Green Palette (preserved) mapped to Relate Design System */
+      --green: #172720;
+      --green-deep: #102019;
+      --accent: #42664e;
+      --accent-hover: #345442;
+      --line: #dce3de;
+      --muted: #65716a;
+      --bg: #fcfcfc;
+
+      /* Relate Design System Tokens */
+      --color-snow-canvas: #fcfcfc;
+      --color-sage-wash: #f1f5f2;
+      --color-fog-surface: #edf1ed;
+      --color-midnight-ink: var(--green);
+      --color-graphite-body: #202923;
+      --color-slate-caption: #45524a;
+      --color-ash-helper: var(--muted);
+      --color-stone-divider: var(--line);
+      --color-brand-accent: var(--accent);
+      --color-cobalt-glow: #3b82f6;
+      --color-mint-win: #16ca2e;
+      --color-coral-lost: #f26052;
+      --color-amber-pending: #ffa64d;
+      --color-heart-on: #ba3c48;
+
+      --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-roboto-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Two-tier rounding & pills */
+      --radius-inner: 8px;
+      --radius-input: 12px;
+      --radius-pipeline: 16px;
+      --radius-card-lg: 24px;
+      --radius-container: 40px;
+      --radius-pill: 9999px;
+
+      /* Elevation */
+      --shadow-card: 0 0 0 1px rgba(23, 39, 32, 0.06), 0 1px 4px -1px rgba(0, 0, 0, 0.08);
+      --shadow-card-hover: 0 0 0 1px rgba(66, 102, 78, 0.28), 0 8px 24px -8px rgba(23, 39, 32, 0.14);
+      --shadow-feature: 0 0.36px 1.8px -1.4px rgba(0, 0, 0, 0.082), 0 1.37px 6.87px -2.8px rgba(0, 0, 0, 0.07), 0 6px 30px -4.25px rgba(0, 0, 0, 0.024);
+      --shadow-glow: 0 0 100px -28px rgba(66, 102, 78, 0.22);
+
+      --page-max-width: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--color-snow-canvas);
+      color: var(--color-graphite-body);
+      font-family: var(--font-inter);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.63;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    /* Top Sticky Frosted Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 252, 252, 0.88);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--color-stone-divider);
+    }
+
+    .topbar-inner {
+      max-width: var(--page-max-width);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--color-midnight-ink);
+      cursor: pointer;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fcfcfc;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 2px 8px -2px rgba(23, 39, 32, 0.35);
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--color-midnight-ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      background: transparent;
+      color: var(--color-slate-caption);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--accent);
+      background: var(--color-sage-wash);
+    }
+
+    .nav-pill.active {
+      color: var(--green);
+      background: var(--color-sage-wash);
+      border-color: var(--color-stone-divider);
+      font-weight: 600;
+    }
+
+    .sim-badge {
+      font-family: var(--font-roboto-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      background: var(--color-sage-wash);
+      border: 1px solid var(--color-stone-divider);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--page-max-width);
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+    }
+
+    .narrow {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Typography */
+    h1, h2, h3, p { margin: 0 0 14px; }
+
+    h1 {
+      font-size: clamp(32px, 4.6vw, 56px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.028em;
+      color: var(--color-midnight-ink);
+    }
+
+    h2 {
+      font-size: clamp(24px, 3vw, 40px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--color-midnight-ink);
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--color-midnight-ink);
+    }
+
+    .highlight { color: var(--accent); }
+
+    small, .muted {
+      color: var(--color-ash-helper);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .mono {
+      font-family: var(--font-roboto-mono);
+      letter-spacing: -0.02em;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-roboto-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px 6px 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-graphite-body);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .trust-pill-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+
+    .center { text-align: center; }
+
+    /* Hero Gradient Banner (Relate Pattern) */
+    .hero-banner {
+      background: linear-gradient(180deg, rgba(66, 102, 78, 0.04) 0%, rgba(66, 102, 78, 0.12) 100%);
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-container);
+      padding: 56px 40px 44px;
+      box-shadow: var(--shadow-glow);
+      margin-bottom: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      max-width: 780px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--color-slate-caption);
+      max-width: 580px;
+      margin: 18px auto 0;
+    }
+
+    .hero-showcase {
+      background: #ffffff;
+      border: 1px solid var(--color-stone-divider);
+      border-radius: 28px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-feature);
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-showcase-meta {
+      text-align: left;
+    }
+
+    .hero-showcase-meta h2 {
+      font-size: clamp(22px, 2.5vw, 30px);
+      margin-bottom: 10px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* Feature Section Containers */
+    .feature-section {
+      background: var(--color-snow-canvas);
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-container);
+      padding: 52px 56px;
+      box-shadow: var(--shadow-feature);
+      margin: 48px 0;
+    }
+
+    .feature-section.wash {
+      background: var(--color-sage-wash);
+      box-shadow: none;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    .section-head p {
+      color: var(--color-slate-caption);
+      font-size: 17px;
+      margin-top: 10px;
+    }
+
+    .section { margin: 40px 0; }
+
+    /* Dark Forest Section (adapted from Relate glassmorphic / dark navy band) */
+    .dark {
+      background: var(--green);
+      color: #fcfcfc;
+      border-radius: var(--radius-container);
+      padding: 44px 48px;
+      box-shadow: var(--shadow-feature);
+      margin: 32px 0;
+    }
+
+    .dark.compact {
+      border-radius: 24px;
+      padding: 24px 28px;
+      margin: 18px 0;
+    }
+
+    .dark h1, .dark h2, .dark h3 { color: #ffffff; }
+    .dark small, .dark .muted { color: #d5e2d9; }
+    .dark .tag { color: #b7d3bf; }
+
+    .frosted-box {
+      background: rgba(252, 252, 252, 0.1);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 24px 28px;
+    }
+
+    /* Cards (Two-tier rounding: 16px outer / 8px inner) */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-pipeline);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin: 12px 0;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card.inner {
+      border-radius: var(--radius-inner);
+      padding: 14px 16px;
+    }
+
+    .card.click {
+      cursor: pointer;
+    }
+
+    .card.click:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    /* Layout Helpers */
+    .row { display: flex; align-items: center; gap: 16px; }
+    .between { justify-content: space-between; }
+    .grow { flex: 1; min-width: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    /* Pipeline Column Cards (Relate Kanban Pattern for 4-Shift System) */
+    .pipeline-col {
+      background: #ffffff;
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-pipeline);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .pipeline-col:hover {
+      border-color: rgba(66, 102, 78, 0.45);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .pipeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-stone-divider);
+    }
+
+    .pipeline-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-midnight-ink);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pipeline-days {
+      font-family: var(--font-roboto-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .pipeline-deal {
+      background: var(--color-snow-canvas);
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-inner);
+      padding: 14px;
+      flex: 1;
+    }
+
+    .pipeline-deal h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .pipeline-deal p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--color-slate-caption);
+      margin: 0;
+    }
+
+    /* Buttons (Relate Pill System — zero hard rectangles) */
+    button {
+      font-family: var(--font-inter);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 12px 24px;
+      background: var(--green);
+      color: #fcfcfc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 4px 14px -4px rgba(23, 39, 32, 0.35);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    button.cta-lg {
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    button.outline {
+      background: var(--color-snow-canvas);
+      color: var(--green);
+      border-color: var(--accent);
+    }
+
+    button.outline:hover {
+      background: var(--color-sage-wash);
+      color: var(--green);
+      box-shadow: var(--shadow-card);
+    }
+
+    button.subtle {
+      background: #ffffff;
+      color: var(--color-graphite-body);
+      border-color: var(--color-stone-divider);
+    }
+
+    button.subtle:hover {
+      background: var(--color-sage-wash);
+      border-color: var(--accent);
+      color: var(--green);
+    }
+
+    button.light {
+      background: rgba(252, 252, 252, 0.96);
+      color: var(--green);
+      border-color: rgba(255, 255, 255, 0.4);
+      font-weight: 600;
+    }
+
+    button.light:hover {
+      background: #ffffff;
+      box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.25);
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--color-slate-caption);
+      padding: 8px 14px;
+      border-color: transparent;
+    }
+
+    button.ghost:hover {
+      background: var(--color-sage-wash);
+      color: var(--green);
+      box-shadow: none;
+    }
+
+    .dark button.outline {
+      background: rgba(252, 252, 252, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .dark button.outline:hover {
+      background: rgba(252, 252, 252, 0.18);
+    }
+
+    .full {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .tabs button {
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+
+    /* Imagery */
+    .photo {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      border-radius: var(--radius-pipeline);
+      background: var(--color-sage-wash);
+    }
+
+    .hero-module-banner {
+      width: 100%;
+      aspect-ratio: 21/9;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 24px;
+      margin-bottom: 20px;
+      border: 1px solid var(--color-stone-divider);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tile {
+      padding: 0;
+      overflow: hidden;
+      margin: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-pipeline);
+      background: #ffffff;
+      border: 1px solid var(--color-stone-divider);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tile:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .tile-media {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile .photo {
+      border-radius: 0;
+    }
+
+    .tile .inside {
+      padding: 16px 18px;
+      flex: 1;
+    }
+
+    .tile-foot {
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--color-stone-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .thumb {
+      width: 104px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .module-thumb {
+      width: 120px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      border: 1px solid var(--color-stone-divider);
+    }
+
+    .portrait {
+      width: 180px;
+      height: 210px;
+      max-width: 40%;
+      border-radius: 18px;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .portrait-light {
+      width: 140px;
+      height: 160px;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid var(--color-stone-divider);
+      flex-shrink: 0;
+    }
+
+    /* Checkmarks & Price */
+    .price {
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .check-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      background: var(--color-sage-wash);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .dark .check-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .check { color: var(--accent); font-weight: 600; }
+    .dark .check { color: #ffffff; }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--color-stone-divider);
+      margin: 24px 0;
+    }
+
+    .dark hr { border-color: rgba(255, 255, 255, 0.18); }
+
+    /* Form Controls (12px radius, focus glow) */
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-midnight-ink);
+      margin: 12px 0 6px;
+    }
+
+    input:not([type=checkbox]):not([type=radio]), select, textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-input);
+      font-family: var(--font-inter);
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--color-graphite-body);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(66, 102, 78, 0.22);
+    }
+
+    input:disabled {
+      background: var(--color-fog-surface) !important;
+      color: var(--color-slate-caption);
+    }
+
+    input[type=checkbox], input[type=radio] {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    textarea { resize: vertical; min-height: 96px; }
+
+    .checkline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 400;
+      margin: 8px 0;
+      padding: 10px 14px;
+      background: var(--color-snow-canvas);
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-inner);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .checkline:hover {
+      border-color: var(--accent);
+      background: var(--color-sage-wash);
+    }
+
+    /* Progress & Stepper */
+    .bar {
+      height: 8px;
+      background: var(--color-fog-surface);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .bar i {
+      height: 100%;
+      display: block;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .dark .bar { background: rgba(255, 255, 255, 0.22); }
+    .dark .bar i { background: #ffffff; }
+
+    .stepper {
+      display: flex;
+      gap: 10px;
+      margin: 8px 0 28px;
+      padding: 14px 18px;
+      background: var(--color-sage-wash);
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-pipeline);
+    }
+
+    .stepper > div {
+      flex: 1;
+      font-family: var(--font-roboto-mono);
+      font-size: 12px;
+      color: var(--color-ash-helper);
+    }
+
+    .stepper i {
+      display: block;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--color-stone-divider);
+      margin-bottom: 6px;
+    }
+
+    .stepper .active {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .stepper .active i {
+      background: var(--accent);
+    }
+
+    /* FAQ Accordion */
+    details {
+      border: 1px solid var(--color-stone-divider);
+      padding: 18px 20px;
+      border-radius: var(--radius-pipeline);
+      margin: 10px 0;
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.18s ease;
+    }
+
+    details[open] { border-color: var(--accent); }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--color-midnight-ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-family: var(--font-roboto-mono);
+      font-size: 18px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 12px 0 0;
+      color: var(--color-slate-caption);
+      font-size: 15px;
+    }
+
+    /* Tables */
+    .tablewrap {
+      overflow-x: auto;
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-pipeline);
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    td, th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--color-stone-divider);
+      text-align: center;
+    }
+
+    th {
+      background: var(--color-sage-wash);
+      font-weight: 600;
+      color: var(--color-midnight-ink);
+      font-size: 13px;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td:first-child, th:first-child { text-align: left; font-weight: 500; }
+
+    /* 3D Book Mockup */
+    .book {
+      width: 184px;
+      height: 242px;
+      background: linear-gradient(155deg, #284538 0%, #172720 100%);
+      border: 1px solid #789180;
+      border-radius: 6px 12px 12px 6px;
+      box-shadow: 12px 8px 0 #dce3de, 16px 11px 28px rgba(16, 32, 25, 0.25);
+      transform: perspective(700px) rotateY(-12deg);
+      margin: 8px auto;
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      text-align: center;
+      color: #ffffff;
+      border-left: 8px solid var(--green-deep);
+    }
+
+    .book b {
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    /* Notice & Rings & Icons */
+    .notice {
+      background: var(--color-sage-wash);
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-pipeline);
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--color-graphite-body);
+    }
+
+    .ring {
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(#ffffff var(--pct), rgba(255, 255, 255, 0.25) 0);
+      flex-shrink: 0;
+    }
+
+    .ring span {
+      background: var(--green);
+      border-radius: 50%;
+      width: 78px;
+      height: 78px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-roboto-mono);
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--color-sage-wash);
+      border: 1px solid var(--color-stone-divider);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .heart {
+      font-size: 18px;
+      color: var(--accent);
+      padding: 6px 12px;
+    }
+
+    .heart.on { color: var(--color-heart-on); }
+
+    .heart-float {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(252, 252, 252, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-pill);
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      color: var(--accent);
+      box-shadow: var(--shadow-card);
+    }
+
+    .heart-float.on { color: var(--color-heart-on); }
+
+    .toast {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--color-sage-wash);
+      border: 1px solid var(--color-stone-divider);
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+    }
+
+    /* Dark Footer (DESIGN.md) */
+    .site-footer {
+      background: var(--green);
+      color: #dce7df;
+      border-radius: var(--radius-container) var(--radius-container) 0 0;
+      margin-top: 56px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .site-footer-inner {
+      max-width: var(--page-max-width);
+      margin: 0 auto;
+    }
+
+    .site-footer b {
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .site-footer small {
+      color: #b7c8bd;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-showcase { grid-template-columns: 1fr; text-align: center; padding: 28px; }
+      .hero-showcase-meta { text-align: center; }
+      .hero-cta-row { justify-content: center; }
+      .feature-section { padding: 36px 28px; border-radius: 28px; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 10px 16px; }
+      main { padding: 16px 14px 32px; }
+      .hero-banner { padding: 36px 18px 28px; border-radius: 28px; margin-bottom: 32px; }
+      .feature-section { padding: 26px 18px; border-radius: 24px; margin: 28px 0; }
+      .dark { padding: 28px 20px; border-radius: 24px; }
+      .grid, .grid3, .grid4 { grid-template-columns: 1fr; gap: 12px; }
+      .row { gap: 12px; }
+      .portrait { width: 112px; height: 132px; }
+      .portrait-light { width: 96px; height: 112px; }
+      .module-thumb { width: 88px; height: 72px; }
+      .thumb { width: 84px; height: 72px; }
+      .sim-badge { display: none; }
+      .stepper { padding: 10px 12px; gap: 6px; }
+      .stepper > div { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main id="app"></main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>❧ <b>THE LEANSHIFT METHOD</b></div>
+      <div style="margin-top:6px;font-size:15px">Transforme seus hábitos. Transforme sua vida.</div>
+      <small>Demonstração interativa · Conteúdo educativo</small>
+    </div>
+  </footer>
+
+  <script>
+    const pics = [
+      'assets/recipe-oatmeal.jpg',
+      'assets/recipe-avocado-toast.jpg',
+      'assets/recipe-chicken-bowl.jpg',
+      'assets/recipe-chickpea-salad.jpg',
+      'assets/recipe-salmon.jpg',
+      'assets/recipe-turkey-stirfry.jpg',
+      'assets/recipe-yogurt-parfait.jpg',
+      'assets/recipe-apple-almond.jpg',
+      'assets/recipe-green-smoothie.jpg'
+    ];
+
+    const modules = [
+      'assets/module-method.jpg',
+      'assets/module-recipes.jpg',
+      'assets/module-meals.jpg',
+      'assets/module-daily.jpg',
+      'assets/module-tracker.jpg',
+      'assets/module-bonus.jpg'
+    ];
+
+    const portrait = 'assets/olivia-collins.jpg';
+
+    const phases = ['Reorganização', 'Alimentação', 'Movimento', 'Estilo de vida'];
+    const en = ['The Reset Shift', 'The Nutrition Shift', 'The Movement Shift', 'The Lifestyle Shift'];
+    const phaseDots = ['#42664e', '#ffa64d', '#16ca2e', '#3b82f6'];
+    const phaseDesc = [
+      'Organize sua rotina e construa uma base para os próximos 28 dias.',
+      'Descubra maneiras práticas de preparar refeições equilibradas e saborosas.',
+      'Incorpore atividades físicas adequadas à sua rotina e às suas capacidades.',
+      'Consolide hábitos que possam continuar depois do programa.'
+    ];
+
+    const names = [
+      'Método LeanShift',
+      'Livro de receitas',
+      'Plano alimentar de 28 dias',
+      'Plano de ação diário',
+      'Controle de hábitos',
+      'Materiais exclusivos'
+    ];
+    const routes = ['start', 'recipes', 'meals', 'daily', 'tracker', 'bonus'];
+
+    const recipes = [
+      ['Aveia cremosa com frutas vermelhas', 'Café da manhã', 10, ['45 g de aveia', '120 g de iogurte natural', '120 ml de leite', '½ xícara de frutas vermelhas', '1 colher de chá de chia'], ['Misture a aveia, o leite, o iogurte e a chia em um recipiente.', 'Tampe e leve à geladeira durante a noite.', 'Acrescente as frutas e sirva.']],
+      ['Torradas com abacate e ovos', 'Café da manhã', 10, ['2 fatias de pão integral', '2 ovos', '½ abacate', 'Tomates-cereja', 'Pimenta a gosto'], ['Toste o pão.', 'Cozinhe os ovos até a clara e a gema ficarem firmes.', 'Amasse o abacate e distribua sobre as torradas.', 'Acrescente os ovos e os tomates.']],
+      ['Bowl mediterrâneo de frango', 'Almoço', 25, ['120 g de peito de frango', '½ xícara de quinoa cozida', '½ pepino', '½ xícara de tomates-cereja', 'Folhas verdes', 'Azeite e limão'], ['Tempere o frango com limão e ervas.', 'Cozinhe até atingir 74°C no interior.', 'Distribua a quinoa e os vegetais em uma tigela.', 'Acrescente o frango fatiado e finalize com azeite e limão.']],
+      ['Salada de grão-de-bico e abacate', 'Almoço', 15, ['¾ de xícara de grão-de-bico cozido', '½ abacate', '½ pepino', 'Tomates-cereja', 'Folhas verdes', 'Azeite e limão'], ['Lave e escorra o grão-de-bico.', 'Corte os vegetais e o abacate.', 'Misture e tempere com azeite e limão.']],
+      ['Salmão ao limão com vegetais', 'Jantar', 25, ['150 g de salmão', '1 xícara de brócolis', '½ xícara de arroz integral cozido', 'Azeite', 'Alho e limão'], ['Preaqueça o forno a 200°C.', 'Tempere o salmão e os vegetais.', 'Asse o peixe até atingir 63°C no interior.', 'Sirva com arroz integral e brócolis.']],
+      ['Peru salteado com legumes', 'Jantar', 25, ['150 g de carne moída de peru', '1 xícara de legumes variados', '½ xícara de arroz integral', 'Azeite', 'Alho e molho de soja com menos sódio'], ['Aqueça o azeite e o alho.', 'Cozinhe a carne até atingir 74°C.', 'Adicione os legumes e refogue.', 'Sirva com arroz integral.']],
+      ['Iogurte grego com frutas e aveia', 'Lanches', 5, ['¾ de xícara de iogurte grego natural', '½ xícara de frutas vermelhas', '2 colheres de sopa de aveia', '1 colher de sopa de castanhas'], ['Coloque o iogurte em uma tigela.', 'Acrescente as frutas e a aveia.', 'Finalize com as castanhas.']],
+      ['Maçã com pasta de amêndoas', 'Lanches', 5, ['1 maçã', '1 a 2 colheres de sopa de pasta de amêndoas'], ['Lave e corte a maçã em fatias.', 'Sirva acompanhada da pasta de amêndoas.']],
+      ['Smoothie verde de banana', 'Bebidas', 5, ['1 banana', '1 punhado de espinafre', '¾ de xícara de leite ou bebida de soja fortificada', '½ xícara de iogurte', '1 colher de sopa de aveia'], ['Coloque todos os ingredientes no liquidificador.', 'Bata até ficar homogêneo.', 'Sirva e complemente com outros alimentos conforme sua necessidade.']]
+    ];
+
+    const menus = [
+      [0,2,4,6],[1,3,5,7],[8,2,5,6],[0,3,4,7],[1,2,5,6],[8,3,4,7],[0,2,4,6],
+      [1,3,4,6],[0,2,5,7],[8,3,4,6],[1,2,4,7],[0,3,5,6],[8,2,4,7],[1,3,5,6],
+      [0,3,5,7],[1,2,4,6],[8,3,5,7],[0,2,4,6],[1,3,5,7],[8,2,4,6],[0,3,4,7],
+      [1,2,5,6],[8,3,4,7],[0,2,5,6],[1,3,4,7],[8,2,5,6],[0,3,4,7],[1,2,4,6]
+    ];
+
+    const titles = [
+      'Defina seu objetivo','Organize sua cozinha','Observe seus hábitos','Encontre tempo para se movimentar',
+      'Planeje suas refeições','Cuide do seu descanso','Reflita sobre sua semana','Aprenda a montar um prato equilibrado',
+      'Explore novos cafés da manhã','Experimente mais vegetais','Inclua fontes de proteína','Planeje seus lanches',
+      'Pratique alimentação consciente','Revise sua alimentação','Encontre uma atividade prazerosa',
+      'Experimente exercícios de força adequados','Reserve tempo para recuperação','Explore uma rota de caminhada',
+      'Organize seus horários','Pratique mobilidade','Revise sua rotina de movimento','Prepare-se para dias corridos',
+      'Planeje ocasiões sociais','Organize suas compras','Melhore sua rotina noturna',
+      'Identifique seus hábitos favoritos','Prepare seu próximo mês','Celebre e continue'
+    ];
+
+    const benefits = [
+      'Refeições ilustradas, ingredientes e modo de preparo.',
+      'Café da manhã, almoço, jantar e sugestões de lanches.',
+      'Atividades organizadas para cada dia da sua jornada.',
+      'Checklists, diário de hábitos e acompanhamento semanal.',
+      'Lista de compras, substituições alimentares e plano de continuidade.'
+    ];
+
+    const desc = [
+      'Conheça o método e suas quatro etapas.',
+      'Refeições deliciosas e práticas.',
+      'Cardápios de 28 dias.',
+      'O que fazer em cada dia.',
+      'Acompanhe seus hábitos.',
+      'Guias e ferramentas adicionais.'
+    ];
+
+    const portalNames = [
+      'Comece aqui',
+      'Livro de receitas',
+      'Plano alimentar',
+      'Plano de ação diário',
+      'Meu progresso',
+      'Materiais exclusivos'
+    ];
+
+    const faq = [
+      ['Preciso pagar mensalmente?', 'Não. A proposta comercial é um pagamento único de US$ 17,99.'],
+      ['Como recebo o produto?', 'Após a aprovação do pagamento, você recebe as instruções de acesso por e-mail e poderá entrar na área digital do programa.'],
+      ['Preciso seguir uma dieta restritiva?', 'Não. Os cardápios são sugestões flexíveis, que devem ser ajustadas às suas necessidades individuais.'],
+      ['Quanto peso vou perder em 28 dias?', 'Não existe uma quantidade garantida. Os resultados variam conforme diversos fatores individuais.'],
+      ['Olivia é nutricionista?', 'Não. Olivia é uma apresentadora virtual criada com IA. O programa é educativo e não substitui acompanhamento profissional.']
+    ];
+
+    const habits = ['Rotina da manhã', 'Alimentação', 'Movimento', 'Mentalidade', 'Reflexão noturna'];
+    const groups = [
+      ['Frutas e vegetais', ['Espinafre e folhas verdes', 'Brócolis', 'Tomates', 'Pepinos', 'Abacates', 'Maçãs', 'Bananas', 'Frutas vermelhas', 'Limões']],
+      ['Fontes de proteína', ['Peito de frango', 'Salmão', 'Carne de peru', 'Ovos', 'Iogurte natural', 'Grão-de-bico']],
+      ['Despensa', ['Aveia', 'Quinoa', 'Arroz integral', 'Pão integral', 'Azeite', 'Chia', 'Pasta de amêndoas', 'Temperos']]
+    ];
+    const bonuses = [
+      ['shopping', 'Lista de compras saudável', 'Organize os alimentos para suas refeições.'],
+      ['prep', 'Guia de preparação alimentar', 'Facilite sua rotina na cozinha.'],
+      ['swaps', 'Substituições inteligentes', 'Adapte o cardápio às suas preferências.'],
+      ['maintenance', 'Vida após os 28 dias', 'Planeje a continuidade dos seus hábitos.']
+    ];
+
+    let screen = 'sales',
+      payment = 'card',
+      country = 'Estados Unidos',
+      day = 0,
+      week = 0,
+      selected = 0,
+      category = 'Todas',
+      origin = 'recipes',
+      copiedMsg = false,
+      checks = {},
+      favorite = {},
+      notes = {};
+
+    const app = document.querySelector('#app');
+    const topbar = document.querySelector('#topbar');
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const btn = (s, action, cls = '') => `<button class="${cls}" onclick="${action}">${s}</button>`;
+    const go = s => { screen = s; copiedMsg = false; render(); window.scrollTo(0, 0); };
+    const pic = (s, cls = 'photo', alt = 'Imagem ilustrativa') => `<img class="${cls}" src="${s}" alt="${esc(alt)}" loading="lazy">`;
+    const card = (s, cls = '') => `<div class="card ${cls}">${s}</div>`;
+    const tick = s => `<div class="check-row"><span class="check-badge">✓</span><span>${s}</span></div>`;
+    const done = i => [0, 1, 2, 3, 4].every(j => checks[i + '-' + j]);
+    const completed = () => titles.filter((_, i) => done(i)).length;
+    const total = () => titles.reduce((n, _, i) => n + [0, 1, 2, 3, 4].filter(j => checks[i + '-' + j]).length, 0);
+    const bar = p => `<div class="bar"><i style="width:${p}%"></i></div>`;
+    const toggle = k => { checks[k] = !checks[k]; render(); };
+    const check = (k, s = '') => `<label class="checkline"><input type="checkbox" ${checks[k] ? 'checked' : ''} onchange="toggle('${k}')"><span>${s}</span></label>`;
+    const note = (k, ph = '') => `<textarea placeholder="${ph}" oninput="notes['${k}']=this.value">${esc(notes[k] || '')}</textarea>`;
+
+    const trustSvg = [
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>`,
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`
+    ];
+
+    const book = `
+      <div class="book">
+        <small style="color:#dce7df;letter-spacing:2px;font-size:10px">OLIVIA COLLINS</small>
+        <hr style="margin:6px 0">
+        <span style="font-size:11px;letter-spacing:1.5px;opacity:.85">THE</span>
+        <b>LEANSHIFT<br>METHOD</b>
+        <hr style="margin:6px 0">
+        <small style="color:#dce7df;font-size:10px">THE 28-DAY WEIGHT LOSS RESET<br>WOMEN 30+</small>
+        <span>❧</span>
+        <small style="color:#dce7df;font-size:10px">SHIFT YOUR HABITS.</small>
+      </div>
+    `;
+
+    function sales() {
+      return `
+        <section class="hero-banner">
+          <div class="hero-copy">
+            <div class="trust-pill">
+              <span class="trust-pill-mark">❧</span>
+              <span>O método de 28 dias para mulheres 30+</span>
+            </div>
+            <h1>Você não precisa de outra dieta extrema. Precisa de um plano que <span class="highlight">funcione na sua rotina.</span></h1>
+            <p class="hero-sub">Um programa passo a passo de 28 dias para transformar seus hábitos alimentares e construir uma rotina que favoreça o emagrecimento sustentável.</p>
+          </div>
+
+          <div class="hero-showcase">
+            <div>${book}</div>
+            <div class="hero-showcase-meta">
+              <div class="tag" style="margin-bottom:8px">The LeanShift Method</div>
+              <h2>THE LEANSHIFT METHOD</h2>
+              <p style="color:var(--color-slate-caption);margin-bottom:8px">Um programa passo a passo de 28 dias para transformar seus hábitos alimentares e construir uma rotina que favoreça o emagrecimento sustentável.</p>
+              <div class="hero-cta-row">
+                ${btn('QUERO COMEÇAR MINHA TRANSFORMAÇÃO', "go('checkout')", 'cta-lg')}
+                <span class="sim-badge">Acesso digital · Pagamento único · US$ 17,99</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="feature-section">
+          <div class="section-head">
+            <h2>Chega de começar e desistir.</h2>
+            <p>O LeanShift foi pensado para mulheres que desejam cuidar da alimentação e da saúde sem transformar suas vidas em uma dieta interminável.</p>
+          </div>
+          <div class="grid">
+            ${[
+              'Não saber o que preparar nas refeições.',
+              'Ter dificuldade para manter uma rotina saudável.',
+              'Encontrar informações contraditórias sobre emagrecimento.',
+              'Precisar de um plano simples para dias corridos.',
+              'Querer construir hábitos sem restrições extremas.'
+            ].map(item => `<div class="card inner">${tick(item)}</div>`).join('')}
+          </div>
+        </section>
+
+        <section class="feature-section wash">
+          <div class="section-head">
+            <div class="tag">THE 4-SHIFT SYSTEM</div>
+            <h2>Conheça o sistema das quatro mudanças</h2>
+          </div>
+          <div class="grid4">
+            ${phases.map((p, i) => `
+              <div class="pipeline-col">
+                <div class="pipeline-head">
+                  <span class="pipeline-title">
+                    <span class="status-dot" style="background:${phaseDots[i]}"></span>
+                    0${i + 1} · ${p}
+                  </span>
+                  <span class="pipeline-days">Dias ${i * 7 + 1}–${i * 7 + 7}</span>
+                </div>
+                <div class="pipeline-deal">
+                  <h3>${en[i]}</h3>
+                  <p>${phaseDesc[i]}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="feature-section">
+          <div class="section-head">
+            <h2>Tudo o que você receberá</h2>
+          </div>
+          <div class="grid">
+            ${names.slice(1).map((n, i) => `
+              <div class="card">
+                <div class="row">
+                  ${pic(modules[i + 1], 'module-thumb', n)}
+                  <div class="grow">
+                    <h3>${n}</h3>
+                    <small>${benefits[i]}</small>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="dark section">
+          <div class="row" style="align-items:flex-start;flex-wrap:wrap">
+            ${pic(portrait, 'portrait', 'Olivia Collins')}
+            <div class="grow" style="min-width:240px">
+              <div class="tag">Conheça sua apresentadora</div>
+              <h2>Olivia Collins</h2>
+              <p style="font-size:17px;color:#e6efe9;margin-bottom:16px">Educadora virtual de bem-estar feminino</p>
+              <p style="color:#dce7df">Olivia é uma personagem desenvolvida com inteligência artificial para apresentar conteúdos educativos sobre alimentação, hábitos saudáveis e bem-estar feminino.</p>
+              <p style="color:#dce7df">Sua missão é tornar a construção de uma rotina saudável mais simples e acessível.</p>
+              <div class="frosted-box" style="margin-top:20px">
+                <i style="font-size:16px;color:#ffffff">“Você não precisa buscar a perfeição. Precisa construir hábitos que façam sentido para a sua vida.”</i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="center" style="margin-bottom:20px">Experiências de nossas clientes</h2>
+          <div class="card center" style="padding:32px 24px">
+            <div class="icon-circle" style="margin:0 auto 12px">☆</div>
+            <h3>Avaliações de compradores</h3>
+            <small>Espaço reservado para depoimentos autênticos, publicados com autorização das clientes após o lançamento.</small>
+          </div>
+        </section>
+
+        <section class="dark section">
+          <div class="grid" style="align-items:center;gap:32px">
+            <div>
+              <div class="tag">Seu acesso completo</div>
+              <h2 style="margin-bottom:20px">The LeanShift Method</h2>
+              <div style="display:grid;gap:12px">
+                ${names.map(tick).join('')}
+              </div>
+            </div>
+            <div class="frosted-box center">
+              <small class="mono" style="letter-spacing:1.5px">PAGAMENTO ÚNICO</small>
+              <div class="price" style="margin:8px 0 6px;color:#ffffff">US$ 17,99</div>
+              <p style="color:#dce7df;margin-bottom:18px">Sem assinatura mensal.</p>
+              ${btn('GARANTIR MEU ACESSO AGORA →', "go('checkout')", 'light full cta-lg')}
+              <small style="display:block;margin-top:12px">Produto 100% digital</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="grid">
+            ${[
+              ['Pagamento protegido', 'Processamento pela plataforma de pagamento contratada.'],
+              ['Entrega por e-mail', 'Instruções de acesso após a aprovação da compra.'],
+              ['Acesse pelo celular', 'Consulte os materiais no seu próprio ritmo.'],
+              ['Privacidade', 'Dados de pagamento tratados pelo processador contratado.']
+            ].map((x, idx) => `
+              <div class="card">
+                <div class="row">
+                  <span class="icon-circle">${trustSvg[idx]}</span>
+                  <div>
+                    <b>${x[0]}</b><br>
+                    <small>${x[1]}</small>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="feature-section">
+          <h2 style="margin-bottom:20px">Perguntas frequentes</h2>
+          ${faq.map(x => `<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}
+          <p class="muted" style="margin-top:20px;font-size:13px">LeanShift · Conteúdo educativo para adultos. Resultados individuais variam. Demonstração comercial.</p>
+        </section>
+      `;
+    }
+
+    function checkout() {
+      return `
+        <div class="narrow">
+          ${btn('← Voltar à oferta', "go('sales')", 'ghost')}
+          <div class="dark compact center">
+            <h2 style="margin-bottom:6px">Você está a um passo de começar sua jornada LeanShift.</h2>
+            <p style="margin:0;color:#dce7df">28 dias. Quatro mudanças. Um novo começo.</p>
+          </div>
+          <p class="center muted" style="margin:14px 0">▣ Ambiente de compra — Demonstração</p>
+          ${card(`
+            <div class="row">
+              <div class="dark compact center" style="padding:14px 12px;width:96px;margin:0;border-radius:14px">
+                <span style="font-size:18px">❧</span><br>
+                <small class="mono" style="font-size:10px;line-height:1.2;display:block;margin-top:4px">LEANSHIFT<br>28-DAY METHOD</small>
+              </div>
+              <div class="grow">
+                <h3 style="margin-bottom:2px">The LeanShift Method</h3>
+                <small>Programa digital completo</small>
+                <div class="price" style="font-size:28px;margin-top:4px">US$ 17,99</div>
+              </div>
+            </div>
+            <hr>
+            <label>País</label>
+            <select onchange="country=this.value">
+              ${['Estados Unidos', 'Reino Unido', 'Canadá', 'Austrália', 'Irlanda', 'Brasil', 'Outro país'].map(c => `<option ${country === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <h3 style="margin-top:22px">Dados pessoais</h3>
+            ${[['Seu e-mail', 'sarah@example.com'], ['Confirme seu e-mail', 'sarah@example.com'], ['Nome completo', 'Sarah Smith']].map(x => `<label>${x[0]}</label><input disabled value="${x[1]}">`).join('')}
+            <small style="display:block;margin-top:6px">Usamos dados fictícios nesta simulação.</small>
+            <hr>
+            <h3>Escolha a forma de pagamento</h3>
+            ${[['card', 'Cartão de crédito ou débito'], ['paypal', 'PayPal'], ['wallet', 'Carteira digital']].map(x => `<label class="checkline"><input type="radio" name="pay" ${payment === x[0] ? 'checked' : ''} onchange="payment='${x[0]}';render()"><span>${x[1]}</span></label>`).join('')}
+            ${payment === 'card' ? `
+              <div class="notice" style="margin-top:12px">
+                <label style="margin-top:0">Número do cartão</label>
+                <input disabled value="4242 4242 4242 4242">
+                <div class="grid" style="margin-top:4px">
+                  <div><label>Validade</label><input disabled value="12/29"></div>
+                  <div><label>CVV</label><input disabled value="•••"></div>
+                </div>
+                <label>Nome do titular</label>
+                <input disabled value="Sarah Smith">
+                <p class="mono" style="margin:10px 0 0;font-size:12px;color:var(--muted)">VISA · Mastercard · AMEX</p>
+              </div>
+            ` : '<div class="notice" style="margin-top:12px">No checkout definitivo, você seria redirecionada ao provedor selecionado para autorizar o pagamento.</div>'}
+            <hr>
+            <h3>Detalhes da compra</h3>
+            <div class="row between" style="margin:8px 0"><span>The LeanShift Method</span><b>US$ 17,99</b></div>
+            <div class="row between"><small>Assinatura mensal</small><small>Não</small></div>
+            <hr>
+            <div class="row between"><b>Total simulado</b><h2 style="margin:0">US$ 17,99</h2></div>
+            ${btn('COMPRAR AGORA — US$ 17,99', "go('success')", 'full cta-lg')}
+            <p class="center muted" style="margin:14px 0 6px">Checkout demonstrativo inspirado na Hotmart</p>
+            <small style="display:block;text-align:center">Os meios de pagamento, impostos e conversão de moeda dependerão do país e da configuração real da oferta. Nenhum valor será cobrado neste teste.</small>
+          `)}
+          <div style="display:grid;gap:8px;margin-top:16px">
+            ${['Compra protegida', 'Acesso enviado por e-mail', 'Privacidade no pagamento'].map(tick).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function success() {
+      return `
+        <div class="narrow center">
+          <div class="icon-circle" style="width:68px;height:68px;margin:0 auto 18px;border-radius:9999px;font-size:28px;font-weight:600">✓</div>
+          <h1>Compra realizada com sucesso!</h1>
+          <p style="font-size:17px;color:var(--color-slate-caption)">Parabéns, Sarah! Sua jornada LeanShift começa agora.</p>
+          ${card(`
+            <div class="tag" style="margin-bottom:6px">RESUMO DO PEDIDO</div>
+            <h3 style="margin-bottom:14px">The LeanShift Method</h3>
+            <div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>Valor pago (simulado)</span><b>US$ 17,99</b></div>
+            <div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>Pagamento</span><b class="check">Aprovado</b></div>
+            <div class="row between" style="padding:8px 0"><span>Acesso</span><small>Programa digital completo</small></div>
+          `)}
+          <h2 style="margin-top:28px">✉ Confira sua caixa de entrada</h2>
+          <p style="color:var(--color-slate-caption)">As instruções de acesso seriam enviadas para sarah@example.com. Você também pode acessar o programa diretamente pelo botão abaixo.</p>
+          ${btn('ACESSAR MEU PROGRAMA AGORA →', "go('portal')", 'full cta-lg')}
+          ${btn('Visualizar e-mail de confirmação', "go('email')", 'outline full')}
+          <small style="display:block;margin-top:14px">Nenhuma compra ou mensagem real foi realizada.</small>
+        </div>
+      `;
+    }
+
+    function email() {
+      return `
+        <div class="narrow">
+          ${btn('← Voltar', "go('success')", 'ghost')}
+          <h3 style="margin-top:8px">✉ Caixa de entrada — Simulação</h3>
+          <hr>
+          <h2 style="font-size:26px">Bem-vinda ao LeanShift! Seu acesso está pronto.</h2>
+          <small>De: Equipe LeanShift<br>Para: sarah@example.com</small>
+          <div class="dark section">
+            <h2 class="center" style="letter-spacing:1px">LEANSHIFT</h2>
+            <hr>
+            <p>Olá, Sarah!</p>
+            <p>Sua compra do The LeanShift Method foi confirmada.</p>
+            <p>Você acaba de adquirir acesso ao nosso programa digital de 28 dias, com receitas, planos alimentares, atividades e ferramentas de acompanhamento.</p>
+            ${btn('ENTRAR NA MINHA ÁREA EXCLUSIVA', "go('portal')", 'light full cta-lg')}
+            <p style="margin-top:20px">Estamos felizes em fazer parte da sua jornada.</p>
+            <p style="margin:0">Com carinho,<br><b>Equipe LeanShift</b></p>
+          </div>
+        </div>
+      `;
+    }
+
+    function portal() {
+      let c = completed();
+      return `
+        <div class="dark section">
+          <div class="row between" style="flex-wrap:wrap;gap:24px">
+            <div class="grow" style="min-width:240px">
+              <div class="tag">Sua jornada começa aqui</div>
+              <h1>Bem-vinda, Sarah!</h1>
+              <p style="color:#dce7df;max-width:520px">Você tem acesso a todo o método. Vamos construir hábitos mais saudáveis, um dia de cada vez.</p>
+            </div>
+            <div class="frosted-box row" style="gap:20px">
+              <div>
+                <small>Seu progresso</small>
+                <div class="price" style="color:#ffffff">${Math.round(c / 28 * 100)}%</div>
+                <small>${c} de 28 dias concluídos</small>
+              </div>
+              <div class="ring" style="--pct:${c / 28 * 100}%"><span>${c}/28</span></div>
+            </div>
+          </div>
+          <div style="margin-top:24px">
+            ${btn('CONTINUAR MINHA JORNADA', "day=titles.findIndex((_,i)=>!done(i));if(day<0)day=27;go('daily')", 'light cta-lg')}
+          </div>
+        </div>
+
+        <h2 style="margin:32px 0 16px">Sua biblioteca LeanShift</h2>
+        <div class="grid3">
+          ${portalNames.map((n, i) => `
+            <div class="tile" role="button" tabindex="0" onclick="go('${routes[i]}')" onkeydown="if(event.key==='Enter')go('${routes[i]}')">
+              ${pic(modules[i], 'photo', n)}
+              <div class="inside">
+                <h3>${n}</h3>
+                <p class="muted" style="margin-bottom:10px">${desc[i]}</p>
+                <b class="check" style="font-size:14px">Abrir módulo →</b>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card" style="margin-top:28px;padding:24px">
+          <div class="row" style="flex-wrap:wrap">
+            ${pic(portrait, 'portrait-light', 'Olivia Collins')}
+            <div class="grow" style="min-width:220px">
+              <div class="tag" style="margin-bottom:6px">UMA MENSAGEM DA OLIVIA</div>
+              <h2 style="font-size:28px;margin-bottom:8px">Progresso, não perfeição.</h2>
+              <p style="color:var(--color-slate-caption)">Cada pequena mudança é uma oportunidade de construir uma rotina melhor.</p>
+              <b>Olivia Collins</b><br>
+              <small>Educadora virtual LeanShift</small>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function start() {
+      return `
+        ${pic(modules[0], 'hero-module-banner', 'Método LeanShift')}
+        <h1>Conheça o Método LeanShift</h1>
+        <p style="color:var(--color-slate-caption);font-size:17px">Durante os próximos 28 dias, você conhecerá quatro etapas de construção de hábitos.</p>
+        <div class="grid" style="margin-top:24px">
+          ${phases.map((p, i) => `
+            <div class="pipeline-col">
+              <div class="pipeline-head">
+                <span class="pipeline-title">
+                  <span class="status-dot" style="background:${phaseDots[i]}"></span>
+                  SEMANA ${i + 1}
+                </span>
+                <span class="pipeline-days">DIAS ${i * 7 + 1}–${i * 7 + 7}</span>
+              </div>
+              <h2 style="font-size:26px;margin:4px 0">${p}</h2>
+              <p style="color:var(--color-slate-caption);margin:0 0 8px;flex:1">${phaseDesc[i]}</p>
+              ${btn('Começar esta etapa', `day=${i * 7};go('daily')`, 'outline full')}
+            </div>
+          `).join('')}
+        </div>
+        <p class="muted" style="margin-top:20px;font-size:13px">O programa não substitui atendimento médico ou nutricional. Pessoas com necessidades específicas devem procurar orientação profissional.</p>
+      `;
+    }
+
+    function openRecipe(i, from) { selected = i; origin = from; go('recipe'); }
+    function fav(i) { favorite[i] = !favorite[i]; render(); }
+
+    function recipeList() {
+      const filtered = recipes.map((r, i) => ({ r, i })).filter(({ r, i }) =>
+        category === 'Todas' || category === r[1] || (category === 'Favoritas' && favorite[i])
+      );
+      return `
+        ${pic(modules[1], 'hero-module-banner', 'Livro de receitas LeanShift')}
+        <h1>Livro de receitas LeanShift</h1>
+        <p style="color:var(--color-slate-caption)">Explore refeições simples e equilibradas para o seu dia a dia.</p>
+        <div class="tabs">
+          ${['Todas', 'Café da manhã', 'Almoço', 'Jantar', 'Lanches', 'Bebidas', 'Favoritas'].map(c =>
+            btn(c, `category='${c}';render()`, category === c ? '' : 'subtle')
+          ).join('')}
+        </div>
+        <div class="grid3">
+          ${filtered.map(({ r, i }) => `
+            <div class="tile">
+              <div class="tile-media" onclick="openRecipe(${i},'recipes')">
+                ${pic(pics[i], 'photo', r[0])}
+                <button class="heart-float ${favorite[i] ? 'on' : ''}" aria-label="Favoritar ${esc(r[0])}" onclick="event.stopPropagation();fav(${i})">${favorite[i] ? '♥' : '♡'}</button>
+              </div>
+              <div class="inside" onclick="openRecipe(${i},'recipes')">
+                <h3>${r[0]}</h3>
+                <small class="mono">${r[1]} · ${r[2]} min</small>
+              </div>
+              <div class="tile-foot">
+                ${btn('Ver receita', `openRecipe(${i},'recipes')`, 'subtle')}
+                ${btn(favorite[i] ? '♥' : '♡', `fav(${i})`, 'ghost heart ' + (favorite[i] ? 'on' : ''))}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${category === 'Favoritas' && !Object.values(favorite).some(Boolean) ? '<div class="notice" style="margin-top:16px">Toque no coração de uma receita para salvá-la aqui.</div>' : ''}
+      `;
+    }
+
+    function recipe() {
+      let r = recipes[selected];
+      return `
+        <div class="narrow">
+          ${pic(pics[selected], 'hero-module-banner', r[0])}
+          <div class="tag">${r[1]}</div>
+          <h1>${r[0]}</h1>
+          <div class="row between" style="margin-top:12px">
+            <span class="sim-badge">◷ ${r[2]} minutos de preparo ativo</span>
+            ${btn(favorite[selected] ? '♥ Salva' : '♡ Favoritar', `fav(${selected})`, 'subtle heart ' + (favorite[selected] ? 'on' : ''))}
+          </div>
+          <hr>
+          <h2>Ingredientes</h2>
+          <small style="display:block;margin-bottom:12px">Uma porção ilustrativa. Ajuste conforme sua necessidade.</small>
+          ${r[3].map((s, i) => check('ingredient-' + selected + '-' + i, s)).join('')}
+          <hr>
+          <h2>Modo de preparo</h2>
+          <ol style="padding-left:20px;margin:14px 0">
+            ${r[4].map(s => `<li style="margin:10px 0">${s}</li>`).join('')}
+          </ol>
+          <div class="notice" style="margin-top:20px">
+            <b>Dica LeanShift</b>
+            <p style="margin:6px 0 0">Adapte os ingredientes à sua disponibilidade, preferências e necessidades alimentares. Verifique possíveis alergênicos.</p>
+          </div>
+          ${btn('Consultar plano alimentar', "go('meals')", 'outline full')}
+        </div>
+      `;
+    }
+
+    function days() {
+      return `
+        <div class="tabs">
+          ${phases.map((p, i) => btn('Semana ' + (i + 1), `day=${i * 7};render()`, Math.floor(day / 7) === i ? '' : 'subtle')).join('')}
+        </div>
+        <div class="tabs">
+          ${Array.from({ length: 7 }, (_, i) => Math.floor(day / 7) * 7 + i).map(d =>
+            btn((done(d) ? '✓ ' : '') + 'Dia ' + (d + 1), `day=${d};render()`, d === day ? '' : 'subtle')
+          ).join('')}
+        </div>
+      `;
+    }
+
+    function nextdays() {
+      return `
+        <div class="row between" style="margin-top:16px">
+          <button class="subtle" ${day === 0 ? 'disabled' : ''} onclick="day--;render()">Dia anterior</button>
+          <button ${day === 27 ? 'disabled' : ''} onclick="day++;render()">Próximo dia →</button>
+        </div>
+      `;
+    }
+
+    function meals() {
+      return `
+        ${pic(modules[2], 'hero-module-banner', 'Seu plano alimentar de 28 dias')}
+        <h1>Seu plano alimentar de 28 dias</h1>
+        <small>Escolha uma semana e um dia para consultar suas refeições.</small>
+        ${days()}
+        <div class="dark compact">
+          <div class="tag" style="margin-bottom:4px">Cardápio do dia</div>
+          <h2 style="margin:0">Dia ${day + 1} — Seu cardápio</h2>
+        </div>
+        <div class="grid">
+          ${menus[day].map((r, i) => `
+            <div class="card click" style="margin:0" onclick="openRecipe(${r},'meals')">
+              <div class="row">
+                ${pic(pics[r], 'thumb', recipes[r][0])}
+                <div class="grow">
+                  <div class="tag" style="margin-bottom:4px;font-size:11px">${['CAFÉ DA MANHÃ', 'ALMOÇO', 'JANTAR', 'LANCHE'][i]}</div>
+                  <h3 style="font-size:17px;margin-bottom:4px">${recipes[r][0]}</h3>
+                  <small class="mono">${recipes[r][2]} min · Ver preparo</small>
+                </div>
+                <span style="color:var(--accent);font-size:18px">›</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${nextdays()}
+        ${btn('Abrir lista de compras', "go('shopping')", 'outline full')}
+        <p class="muted" style="margin-top:14px;font-size:13px">Cardápios ilustrativos e flexíveis, com reutilização de receitas. Não são dietas individualizadas. Ajuste as porções e acrescente refeições conforme sua necessidade.</p>
+      `;
+    }
+
+    function daily() {
+      let tasks = day === 0 ? [
+        'Anote um objetivo de bem-estar realista para os próximos 28 dias.',
+        'Planeje refeições regulares e equilibradas que você goste de comer.',
+        'Experimente uma caminhada curta e confortável, se for apropriado para você.',
+        'Escreva por que esse objetivo é importante para sua vida.',
+        'Registre uma escolha positiva que você fez hoje.'
+      ] : [
+        'Reserve alguns minutos para organizar seu objetivo de hoje: ' + titles[day].toLowerCase() + '.',
+        'Consulte o cardápio e adapte as refeições às suas necessidades e preferências.',
+        'Escolha uma atividade confortável ou um período de recuperação, respeitando seus limites.',
+        'Identifique uma pequena mudança que facilite a continuidade do seu objetivo.',
+        'Reflita sobre o que funcionou hoje e o que pode ser ajustado amanhã.'
+      ];
+
+      return `
+        ${pic(modules[3], 'hero-module-banner', 'Plano de ação diário')}
+        <h1>Meu plano de ação</h1>
+        <div class="card">
+          <div class="row between" style="margin-bottom:8px">
+            <small>Progresso do programa</small>
+            <b class="mono">${completed()}/28 dias</b>
+          </div>
+          ${bar(completed() / 28 * 100)}
+        </div>
+        ${days()}
+        <div class="dark compact">
+          <div class="tag" style="margin-bottom:4px">DIA ${day + 1} DE 28</div>
+          <h2 style="margin-bottom:4px">${titles[day]}</h2>
+          <p style="margin:0;color:#dce7df">Concentre-se em mudanças realistas e sustentáveis.</p>
+        </div>
+        ${habits.map((h, j) => card(`
+          ${check(day + '-' + j, '<b>' + h + '</b>')}
+          <p style="margin:10px 0 0;color:var(--color-slate-caption)">${tasks[j]}</p>
+          ${j === 1 ? `<div style="margin-top:12px">${btn('Ver refeições de hoje', "go('meals')", 'outline')}</div>` : ''}
+        `)).join('')}
+        <div class="card">
+          <label style="margin-top:0">Meu diário pessoal</label>
+          ${note('day' + day, 'Como me senti hoje?')}
+          ${btn('Marcar dia como concluído', "for(let j=0;j<5;j++)checks[day+'-'+j]=true;render()", 'full cta-lg')}
+        </div>
+        ${nextdays()}
+      `;
+    }
+
+    function tracker() {
+      let t = total();
+      return `
+        <h1>Meu progresso</h1>
+        <div class="dark compact row" style="gap:24px;flex-wrap:wrap">
+          <div class="ring" style="--pct:${t / 140 * 100}%"><span>${Math.round(t / 140 * 100)}%</span></div>
+          <div>
+            <h2 style="margin-bottom:4px">${t}/140</h2>
+            <div>Atividades concluídas</div>
+            <small>${completed()} dias completos</small>
+          </div>
+        </div>
+        <div class="tabs">
+          ${phases.map((p, i) => btn('Semana ' + (i + 1), `week=${i};render()`, week === i ? '' : 'subtle')).join('')}
+        </div>
+        <h3 style="margin-bottom:12px">Controle semanal de hábitos</h3>
+        <div class="tablewrap">
+          <table>
+            <tr>
+              <th>Hábito</th>
+              ${Array.from({ length: 7 }, (_, i) => `<th>${week * 7 + i + 1}</th>`).join('')}
+            </tr>
+            ${['Manhã', 'Refeições', 'Movimento', 'Mentalidade', 'Reflexão'].map((h, j) => `
+              <tr>
+                <td>${h}</td>
+                ${Array.from({ length: 7 }, (_, i) => `<td><input aria-label="${h} dia ${week * 7 + i + 1}" type="checkbox" ${checks[(week * 7 + i) + '-' + j] ? 'checked' : ''} onchange="toggle('${week * 7 + i}-${j}')"></td>`).join('')}
+              </tr>
+            `).join('')}
+          </table>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3 style="margin-bottom:14px">Desempenho por hábito</h3>
+          ${habits.map((h, j) => {
+            let n = titles.filter((_, i) => checks[i + '-' + j]).length;
+            return `<div style="margin-bottom:14px"><div class="row between" style="margin-bottom:6px"><span>${h}</span><small class="mono">${n}/28</small></div>${bar(n / 28 * 100)}</div>`;
+          }).join('')}
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h2>Reflexão semanal</h2>
+          <label>O que funcionou bem nesta semana?</label>
+          ${note('win' + week)}
+          <label>O que quero melhorar?</label>
+          ${note('next' + week)}
+          <small style="display:block;margin-top:10px">Suas marcações funcionam durante esta simulação.</small>
+        </div>
+      `;
+    }
+
+    function bonus() {
+      return `
+        ${pic(modules[5], 'hero-module-banner', 'Materiais exclusivos')}
+        <h1>Seus materiais exclusivos</h1>
+        <div class="grid" style="margin-top:20px">
+          ${bonuses.map(b => `
+            <div class="card click" style="margin:0" onclick="go('${b[0]}')">
+              <div class="row between">
+                <div>
+                  <h3>${b[1]}</h3>
+                  <small>${b[2]}</small>
+                </div>
+                <span style="color:var(--accent);font-size:20px">›</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function copyList() {
+      let text = groups.map(g => g[0] + ': ' + g[1].join(', ')).join('\n');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          copiedMsg = true;
+          render();
+        }).catch(() => prompt('Copie a lista:', text));
+      } else {
+        prompt('Copie a lista:', text);
+      }
+    }
+
+    function shopping() {
+      return `
+        <div class="narrow">
+          ${pic(modules[2], 'hero-module-banner', 'Minha lista de compras')}
+          <h1>Minha lista de compras</h1>
+          <div class="grid" style="margin-top:16px">
+            ${groups.map((g, i) => card(`<h3>${g[0]}</h3>` + g[1].map((s, j) => check('shopping' + i + '-' + j, s)).join(''))).join('')}
+          </div>
+          ${btn('Copiar lista de compras', 'copyList()', 'outline full')}
+          ${copiedMsg ? '<div class="toast">✓ Lista copiada!</div>' : ''}
+        </div>
+      `;
+    }
+
+    function prep() {
+      return `
+        <div class="narrow">
+          ${pic(modules[2], 'hero-module-banner', 'Guia de preparação alimentar')}
+          <h1>Guia de preparação alimentar</h1>
+          <div style="margin-top:16px">
+            ${[
+              'Escolha as refeições dos próximos dias e verifique o que já tem em casa.',
+              'Prepare os ingredientes, lave os vegetais e cozinhe os grãos.',
+              'Refrigere os alimentos perecíveis em até duas horas, ou uma hora em calor intenso. Utilize a maioria das sobras cozidas em três a quatro dias ou congele.',
+              'Combine os ingredientes preparados de maneiras diferentes para variar suas refeições.'
+            ].map((s, i) => card(`<div class="tag" style="margin-bottom:6px">Etapa ${i + 1}</div><p style="margin:0">${s}</p>`)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function swaps() {
+      return `
+        <div class="narrow">
+          <h1>Substituições inteligentes</h1>
+          <div class="tablewrap" style="margin-top:16px">
+            <table>
+              <tr><th>Alimento</th><th>Alternativa</th></tr>
+              ${[
+                ['Frango', 'Tofu ou feijão'],
+                ['Quinoa', 'Arroz integral'],
+                ['Iogurte', 'Iogurte de soja fortificado'],
+                ['Pasta de amêndoas', 'Pasta de sementes de girassol'],
+                ['Frutas frescas', 'Frutas congeladas'],
+                ['Brócolis', 'Vegetais da estação']
+              ].map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}
+            </table>
+          </div>
+          <small style="display:block;margin-top:12px">Os valores nutricionais podem variar. Considere suas alergias e necessidades individuais.</small>
+        </div>
+      `;
+    }
+
+    function maintenance() {
+      return `
+        <div class="narrow">
+          ${pic(modules[0], 'hero-module-banner', 'Vida após os 28 dias')}
+          <h1>Vida após os 28 dias</h1>
+          <p style="color:var(--color-slate-caption)">O objetivo é continuar construindo uma rotina que funcione para você.</p>
+          ${[
+            'Escolher três hábitos que quero manter.',
+            'Continuar planejando refeições flexíveis.',
+            'Manter atividades físicas adequadas às minhas capacidades.',
+            'Reservar tempo para descanso.',
+            'Reavaliar minhas metas periodicamente.'
+          ].map((s, i) => check('maint' + i, s)).join('')}
+          <div class="card" style="margin-top:16px">
+            <label style="margin-top:0">Meu plano para o próximo mês</label>
+            ${note('maintenance')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopbar(commercial) {
+      const portalTabs = [
+        ['portal', 'Início'],
+        ['daily', 'Meu plano'],
+        ['recipes', 'Receitas'],
+        ['meals', 'Alimentação'],
+        ['tracker', 'Progresso']
+      ];
+      topbar.innerHTML = `
+        <div class="topbar-inner">
+          <a class="logo-lockup" onclick="go('${commercial ? 'sales' : 'portal'}')">
+            <span class="logo-badge">❧</span>
+            <span class="logo-wordmark">LeanShift</span>
+          </a>
+          ${commercial ? `<span class="sim-badge">SIMULAÇÃO INTERATIVA</span>` : `
+            <nav class="nav-links" aria-label="Navegação da área de membros">
+              ${portalTabs.map(x => `<button class="nav-pill ${screen === x[0] ? 'active' : ''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('')}
+            </nav>
+          `}
+          <div class="row" style="gap:8px">
+            ${btn('↻ Reiniciar jornada', "go('sales')", 'outline')}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const commercial = ['sales', 'checkout', 'success', 'email'].includes(screen);
+      const idx = ['sales', 'checkout', 'success', 'email'].indexOf(screen);
+      renderTopbar(commercial);
+
+      const headerBlock = commercial
+        ? `<div class="stepper">${['Oferta', 'Pagamento', 'Confirmação', 'Acesso'].map((s, i) => `<div class="${i <= idx ? 'active' : ''}"><i></i>${s}</div>`).join('')}</div>`
+        : `<div class="row between" style="margin-bottom:14px">
+             <span class="sim-badge">ÁREA EXCLUSIVA DE MEMBROS</span>
+             ${screen !== 'portal' ? btn('← Voltar', `go('${screen === 'recipe' ? origin : 'portal'}')`, 'ghost') : ''}
+           </div>`;
+
+      const view = ({
+        sales,
+        checkout,
+        success,
+        email,
+        portal,
+        start,
+        recipes: recipeList,
+        recipe,
+        meals,
+        daily,
+        tracker,
+        bonus,
+        shopping,
+        prep,
+        swaps,
+        maintenance
+      })[screen]();
+
+      app.innerHTML = headerBlock + view;
+    }
+
+    render();
+  </script>
+</body>
+</html>
